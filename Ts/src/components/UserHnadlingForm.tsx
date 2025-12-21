@@ -15,12 +15,30 @@ export const UserHandlingForm = () => {
         });
     };
 
+    const handleNameChange=(e:React.ChangeEvent<HTMLInputElement>):void=>{
+        if(!selectedUser)return;
+
+        SetSelectedUser({
+            ...selectedUser,
+        name: e.target.value,
+        });
+    
+    };
+
+
   return (
   <>
     <div>UserHandlingForm</div>
     <button onClick={selectUser}>Select User</button>
     <p>Slected User Name:</p>
     {selectedUser &&  <p>{selectedUser.name} </p>}
+    
+    <input
+    type="text"
+    value={selectedUser?.name || ""}
+    onChange={handleNameChange}
+    placeholder="Update User name"
+    />
 
     </>
   )
